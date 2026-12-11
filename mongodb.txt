@@ -145,3 +145,14 @@ company1> db.emp.updateMany({},{$set:{salary:30000}})
   upsertedCount: 0
 }
 company1>
+
+----------------------update nested documnet----------------
+company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'}}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+company1>
