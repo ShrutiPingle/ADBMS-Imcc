@@ -134,3 +134,14 @@ company1> db.emp.updateOne({id:4},{$set:{age:25}})
   upsertedCount: 0
 }
 company1>
+
+-------------------- update multiple -------------------------
+company1> db.emp.updateMany({},{$set:{salary:30000}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+company1>
