@@ -200,3 +200,18 @@ company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','bu
   upsertedCount: 0
 }
 company1>
+
+--------------find record from array value---------
+company1> db.emp.find({Hobbies:'sing'})
+[
+  {
+    _id: ObjectId('6b1b8af1c0e3308d4542a7c9'),
+    id: 3,
+    name: 'chutki',
+    age: 20,
+    salary: 30000,
+    addr: { city: 'banglore', state: 'KT' },
+    Hobbies: [ 'sing', 'crochet' ]
+  }
+]
+company1>
