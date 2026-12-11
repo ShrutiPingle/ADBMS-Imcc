@@ -1,3 +1,5 @@
+---------mongosh command to start using mongo db---------------
+
 C:\Users\ganesh>mongosh
 Current Mongosh Log ID: 6b1b86a5c0e3308d4542a7c5
 Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.3
@@ -66,3 +68,28 @@ company1> db.emp.insertMany([{id:1,name:'bheem',age:24},{id:1,name:'chutki',age:
   }
 }
 company1>
+
+----------------find-------------
+company1> db.emp.find()
+[
+  {
+    _id: ObjectId('6b1b8af1c0e3308d4542a7c8'),
+    id: 1,
+    name: 'bheem',
+    age: 24
+  },
+  {
+    _id: ObjectId('6b1b8af1c0e3308d4542a7c9'),
+    id: 1,
+    name: 'chutki',
+    age: 20
+  },
+  {
+    _id: ObjectId('6b1b8af1c0e3308d4542a7ca'),
+    id: 2,
+    name: 'jaggu',
+    age: 10
+  }
+]
+company1>
+
