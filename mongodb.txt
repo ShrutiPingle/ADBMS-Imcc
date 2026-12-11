@@ -30,9 +30,27 @@ config    48.00 KiB
 local     72.00 KiB
 company1> show collections
 Emp
+
+----------- inserting without creating collection---------------
 company1> db.dep.insertOne({id:101,name:'shruti'})
 {
   acknowledged: true,
   insertedId: ObjectId('6b1b8879c0e3308d4542a7c6')
+}
+company1>
+
+---------------find-------------------
+
+company1> db.dep.find()
+[
+  { _id: ObjectId('6b1b8879c0e3308d4542a7c6'), id: 101, name: 'shruti' }
+]
+company1>
+
+-------------- inserting same id again------------------
+company1> db.dep.insertOne({id:101,name:'mca'})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b1b8950c0e3308d4542a7c7')
 }
 company1>
