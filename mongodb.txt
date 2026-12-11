@@ -178,3 +178,14 @@ company1> db.emp.find({'addr.city':'pune'})
   }
 ]
 company1>
+
+----------------update to add array to all records-----------
+company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+company1>
