@@ -1,6 +1,6 @@
----------mongosh command to start using mongo db---------------
+//---------mongosh command to start using mongo db---------------
 
-C:\Users\ganesh>mongosh
+C:\Users\ganesh>mongosh  // run this
 Current Mongosh Log ID: 6b1b86a5c0e3308d4542a7c5
 Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.3
 Using MongoDB:          9.0.8
@@ -33,32 +33,32 @@ local     72.00 KiB
 company1> show collections
 Emp
 
------------ inserting(single) without creating collection---------------
-company1> db.dep.insertOne({id:101,name:'shruti'})
+//----------- inserting(single) without creating collection---------------
+company1> db.dep.insertOne({id:101,name:'shruti'})      // run this
 {
   acknowledged: true,
   insertedId: ObjectId('6b1b8879c0e3308d4542a7c6')
 }
 company1>
 
----------------find-------------------
+//---------------find-------------------
 
-company1> db.dep.find()
+company1> db.dep.find()      // run this
 [
   { _id: ObjectId('6b1b8879c0e3308d4542a7c6'), id: 101, name: 'shruti' }
 ]
 company1>
 
--------------- inserting same id again------------------
-company1> db.dep.insertOne({id:101,name:'mca'})
+//-------------- inserting same id again------------------
+company1> db.dep.insertOne({id:101,name:'mca'})       // run this
 {
   acknowledged: true,
   insertedId: ObjectId('6b1b8950c0e3308d4542a7c7')
 }
 company1>
 
--------------multiple records at same time---------------
-company1> db.emp.insertMany([{id:1,name:'bheem',age:24},{id:1,name:'chutki',age:20},{id:2,name:'jaggu',age:10}])
+//-------------multiple records at same time---------------
+company1> db.emp.insertMany([{id:1,name:'bheem',age:24},{id:1,name:'chutki',age:20},{id:2,name:'jaggu',age:10}])          // run this
 {
   acknowledged: true,
   insertedIds: {
@@ -69,8 +69,8 @@ company1> db.emp.insertMany([{id:1,name:'bheem',age:24},{id:1,name:'chutki',age:
 }
 company1>
 
-----------------find-------------
-company1> db.emp.find()
+//----------------find-------------
+company1> db.emp.find()         // run this
 [
   {
     _id: ObjectId('6b1b8af1c0e3308d4542a7c8'),
@@ -93,9 +93,9 @@ company1> db.emp.find()
 ]
 company1>
 
-------------------embeded documets(records)-----------
+//------------------embeded documets(records)-----------
 
-company1> db.emp.insertMany([{id:4,name:'bheem',addr:{city:'pune',state:'MH'}},{id:5,name:'chutki',addr:{city:'pune',state:'MH'}}])
+company1> db.emp.insertMany([{id:4,name:'bheem',addr:{city:'pune',state:'MH'}},{id:5,name:'chutki',addr:{city:'pune',state:'MH'}}])         // run this
 {
   acknowledged: true,
   insertedIds: {
@@ -105,9 +105,9 @@ company1> db.emp.insertMany([{id:4,name:'bheem',addr:{city:'pune',state:'MH'}},{
 }
 company1>
 
----------------------------- find out single record------------------------------
------ field name is case sensitive, so it has to be right-------
-company1> db.emp.find({name:'bheem'})
+//---------------------------- find out single record------------------------------
+//----- field name is case sensitive, so it has to be right-------
+company1> db.emp.find({name:'bheem'})        // run this
 [
   {
     _id: ObjectId('6b1b8af1c0e3308d4542a7c8'),
@@ -124,8 +124,8 @@ company1> db.emp.find({name:'bheem'})
 ]
 company1>
 
--------------------- update one -------------------------
-company1> db.emp.updateOne({id:4},{$set:{age:25}})
+//-------------------- update one -------------------------
+company1> db.emp.updateOne({id:4},{$set:{age:25}})         // run this
 {
   acknowledged: true,
   insertedId: null,
@@ -135,8 +135,8 @@ company1> db.emp.updateOne({id:4},{$set:{age:25}})
 }
 company1>
 
--------------------- update multiple -------------------------
-company1> db.emp.updateMany({},{$set:{salary:30000}})
+//-------------------- update multiple -------------------------
+company1> db.emp.updateMany({},{$set:{salary:30000}})     // run this
 {
   acknowledged: true,
   insertedId: null,
@@ -146,8 +146,8 @@ company1> db.emp.updateMany({},{$set:{salary:30000}})
 }
 company1>
 
-----------------------update single nested documnet----------------
-company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'}}})
+//----------------------update single nested documnet----------------
+company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'}}})   // run this
 {
   acknowledged: true,
   insertedId: null,
@@ -158,7 +158,7 @@ company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'
 company1>
 
 //------------finding nested doument by values---------------
-company1> db.emp.find({'addr.city':'pune'})
+company1> db.emp.find({'addr.city':'pune'})      // run this
 [
   {
     _id: ObjectId('6b1b8d57c0e3308d4542a7cb'),
@@ -180,7 +180,7 @@ company1> db.emp.find({'addr.city':'pune'})
 company1>
 
 //----------------update to add array to multiple records-----------
-company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})
+company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})      // run this
 {
   acknowledged: true,
   insertedId: null,
@@ -191,7 +191,7 @@ company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})
 company1>
 
 //----------------update to add array to one record-----------
-company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','build tree house']}})
+company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','build tree house']}})     // run this
 {
   acknowledged: true,
   insertedId: null,
@@ -202,7 +202,7 @@ company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','bu
 company1>
 
 //--------------find record from array value---------
-company1> db.emp.find({Hobbies:'sing'})
+company1> db.emp.find({Hobbies:'sing'})               // run this
 [
   {
     _id: ObjectId('6b1b8af1c0e3308d4542a7c9'),
@@ -217,12 +217,18 @@ company1> db.emp.find({Hobbies:'sing'})
 company1>
 
 //--------------count records using find()------------------------------
-company1> db.emp.find({Hobbies:'sing'}).count()
+company1> db.emp.find({Hobbies:'sing'}).count()                // run this
 1
 company1>
 
-//--------------------logical operations
+//--------------------logical operations on records-----------------------
 company1> db.emp.find({salary:{$gt:30000}})    // greater than
 company1> db.emp.find({salary:{$gte:30000}})   // greater than equal to
 company1> db.emp.find({salary:{$lt:30000}})    // less than
 company1> db.emp.find({salary:{$lte:30000}})   // less than equal to
+company1> db.emp.find({salary:{$ne:30000}})    // not equal to
+company1> db.emp.find({salary:30000})          // is equal to
+
+//------------------increment----------------
+company1> db.emp.updateOne({name:'jaggu'},{$inc:{salary:500}})  //updates one
+company1> db.emp.updateOne({},{$inc:{salary:101}})              // updates everyones
