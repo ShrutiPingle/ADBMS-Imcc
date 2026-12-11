@@ -215,3 +215,8 @@ company1> db.emp.find({Hobbies:'sing'})
   }
 ]
 company1>
+
+--------------count records using find()------------------------------
+company1> db.emp.find({Hobbies:'sing'}).count()
+1
+company1>
