@@ -146,7 +146,7 @@ company1> db.emp.updateMany({},{$set:{salary:30000}})
 }
 company1>
 
-----------------------update nested documnet----------------
+----------------------update single nested documnet----------------
 company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'}}})
 {
   acknowledged: true,
@@ -155,4 +155,26 @@ company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'
   modifiedCount: 1,
   upsertedCount: 0
 }
+company1>
+
+------------finding nested doument by values---------------
+company1> db.emp.find({'addr.city':'pune'})
+[
+  {
+    _id: ObjectId('6b1b8d57c0e3308d4542a7cb'),
+    id: 4,
+    name: 'kalia',
+    addr: { city: 'pune', state: 'MH' },
+    age: 25,
+    salary: 30000
+  },
+  {
+    _id: ObjectId('6b1b8d57c0e3308d4542a7cc'),
+    id: 5,
+    name: 'indumati',
+    addr: { city: 'pune', state: 'MH' },
+    age: 28,
+    salary: 30000
+  }
+]
 company1>
