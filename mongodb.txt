@@ -93,3 +93,13 @@ company1> db.emp.find()
 ]
 company1>
 
+------------------embeded documets(records)-----------
+company1> db.emp.insertMany([{id:4,name:'bheem',addr:{city:'pune',state:'MH'}},{id:5,name:'chutki',addr:{city:'pune',state:'MH'}}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1b8d57c0e3308d4542a7cb'),
+    '1': ObjectId('6b1b8d57c0e3308d4542a7cc')
+  }
+}
+company1>
