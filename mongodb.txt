@@ -103,3 +103,21 @@ company1> db.emp.insertMany([{id:4,name:'bheem',addr:{city:'pune',state:'MH'}},{
   }
 }
 company1>
+
+-------- find out single record-------------
+company1> db.emp.find({name:'bheem'})
+[
+  {
+    _id: ObjectId('6b1b8af1c0e3308d4542a7c8'),
+    id: 1,
+    name: 'bheem',
+    age: 24
+  },
+  {
+    _id: ObjectId('6b1b8d57c0e3308d4542a7cb'),
+    id: 4,
+    name: 'bheem',
+    addr: { city: 'pune', state: 'MH' }
+  }
+]
+company1>
