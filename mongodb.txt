@@ -31,7 +31,7 @@ local     72.00 KiB
 company1> show collections
 Emp
 
------------ inserting without creating collection---------------
+----------- inserting(single) without creating collection---------------
 company1> db.dep.insertOne({id:101,name:'shruti'})
 {
   acknowledged: true,
@@ -52,5 +52,17 @@ company1> db.dep.insertOne({id:101,name:'mca'})
 {
   acknowledged: true,
   insertedId: ObjectId('6b1b8950c0e3308d4542a7c7')
+}
+company1>
+
+-------------multiple records at same time---------------
+company1> db.emp.insertMany([{id:1,name:'bheem',age:24},{id:1,name:'chutki',age:20},{id:2,name:'jaggu',age:10}])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b1b8af1c0e3308d4542a7c8'),
+    '1': ObjectId('6b1b8af1c0e3308d4542a7c9'),
+    '2': ObjectId('6b1b8af1c0e3308d4542a7ca')
+  }
 }
 company1>
