@@ -157,7 +157,7 @@ company1> db.emp.updateOne({name:'jaggu'},{$set:{addr:{city:'karachi',state:'JK'
 }
 company1>
 
-------------finding nested doument by values---------------
+//------------finding nested doument by values---------------
 company1> db.emp.find({'addr.city':'pune'})
 [
   {
@@ -179,7 +179,7 @@ company1> db.emp.find({'addr.city':'pune'})
 ]
 company1>
 
-----------------update to add array to multiple records-----------
+//----------------update to add array to multiple records-----------
 company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})
 {
   acknowledged: true,
@@ -190,7 +190,7 @@ company1> db.emp.updateMany({},{$set: {Hobbies:['dance','drawing']}})
 }
 company1>
 
-----------------update to add array to one record-----------
+//----------------update to add array to one record-----------
 company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','build tree house']}})
 {
   acknowledged: true,
@@ -201,7 +201,7 @@ company1> db.emp.updateOne({name:'jaggu'},{$set: {Hobbies:['hang from trees','bu
 }
 company1>
 
---------------find record from array value---------
+//--------------find record from array value---------
 company1> db.emp.find({Hobbies:'sing'})
 [
   {
@@ -216,7 +216,13 @@ company1> db.emp.find({Hobbies:'sing'})
 ]
 company1>
 
---------------count records using find()------------------------------
+//--------------count records using find()------------------------------
 company1> db.emp.find({Hobbies:'sing'}).count()
 1
 company1>
+
+//--------------------logical operations
+company1> db.emp.find({salary:{$gt:30000}})    // greater than
+company1> db.emp.find({salary:{$gte:30000}})   // greater than equal to
+company1> db.emp.find({salary:{$lt:30000}})    // less than
+company1> db.emp.find({salary:{$lte:30000}})   // less than equal to
