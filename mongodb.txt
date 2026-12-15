@@ -119,3 +119,6 @@ company1> db.emp.find({$and:[{age:24},{name:'bheem'}]}).pretty()
 
 //----------------------or operator-------------
 company1> db.emp.find({ $or: [{ age: 28 }, { name: 'bheem' }] }).pretty()
+
+//------------NOR ----------------------
+company1> db.emp.find({ $nor: [{ age: 28 }, { name: 'bheem' }] }).pretty()         //neither bheem or age 28 will be printed
