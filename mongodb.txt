@@ -139,3 +139,18 @@ company1> db.emp.aggregate([{$group:{_id:'$name', count:{$sum:1}}}])
 
 company1> db.emp.aggregate([{$group:{_id:'$addr.city', count:{$sum:1}}}])
 // for nested value , this was city inside addr field
+
+//-----------------push----------------------
+// $push is used only with field array
+company1> db.emp.updateOne({name:"bheem"},{$push:{Hobbies:"football"}})
+company1> db.emp.updateMany({},{$push:{Hobbies:"skating"}})
+
+//----------$each-----------
+company1> db.emp.updateMany({name:{$in:['bheem','chutki','jaggu']}},{$push:{Hobbies:{$each:['fighting','hero giri']}}})
+// used to push multiple values
+
+
+//--------------$size------------
+// only used for integer
+company1> db.emp.find({$expr:{$gt:[{$size:"$Hobbies"},3]}}) 
+// use to find array size of Hobbies greater than 3.
