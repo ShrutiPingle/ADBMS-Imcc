@@ -116,3 +116,6 @@ company1> db.emp.find({age:{$gte:21,$lte:30}})       // use gte nd lte , show Be
 
 //--------------And operator--------------------
 company1> db.emp.find({$and:[{age:24},{name:'bheem'}]}).pretty()
+
+//----------------------or operator-------------
+company1> db.emp.find({ $or: [{ age: 28 }, { name: 'bheem' }] }).pretty()
