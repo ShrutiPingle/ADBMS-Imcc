@@ -122,3 +122,6 @@ company1> db.emp.find({ $or: [{ age: 28 }, { name: 'bheem' }] }).pretty()
 
 //------------NOR ----------------------
 company1> db.emp.find({ $nor: [{ age: 28 }, { name: 'bheem' }] }).pretty()         //neither bheem or age 28 will be printed
+
+//----------- Skip and limit--------------------
+company1> db.emp.find({}).skip(2).limit(2)          // this will skip first 2 records and give only 2 records
