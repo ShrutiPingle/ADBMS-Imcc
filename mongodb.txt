@@ -129,3 +129,13 @@ company1> db.emp.find({}).skip(2).limit(2)          // this will skip first 2 re
 //----------------------sort (order by)------------------
 company1> db.emp.find({}).sort({salary:1})             //asending
 company1> db.emp.find({}).sort({salary:-1})            //descending
+
+//-------------------------Group by---------------------
+// aggregate - function
+// $group  , condition
+
+company1> db.emp.aggregate([{$group:{_id:'$name', count:{$sum:1}}}])        
+//key id, so we have group by names, and counted how many same name people there are
+
+company1> db.emp.aggregate([{$group:{_id:'$addr.city', count:{$sum:1}}}])
+// for nested value , this was city inside addr field
