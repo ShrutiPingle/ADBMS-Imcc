@@ -113,3 +113,6 @@ company1> db.emp.find({name:{$nin:['bheem','jaggu']}})      //everybody else but
 
 //-------------------Between---------------
 company1> db.emp.find({age:{$gte:21,$lte:30}})       // use gte nd lte , show Between
+
+//--------------And operator--------------------
+company1> db.emp.find({$and:[{age:24},{name:'bheem'}]}).pretty()
