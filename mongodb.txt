@@ -161,3 +161,31 @@ company1> db.emp.updateOne({name:'bheem'},{$set:{DOJ:new Date('2025-11-20')}})
 
 company1> db.emp.find({DOJ:{$lt:new Date('2026-01-01')}})    
  //to find joings before 1st jan 2026
+
+ //-----------------find for specified fields-----------
+
+ // shows the fields who have value "1"
+ company1> db.emp.find({_id:ObjectId('6b1b8d57c0e3308d4542a7cc')},{name:1,age:1,salary:1,_id:1})
+[
+  {
+    _id: ObjectId('6b1b8d57c0e3308d4542a7cc'),
+    name: 'indumati',
+    age: 28,
+    salary: 25101
+  }
+]
+company1>
+
+
+ // shows all the fields except the ones with the "0" value
+company1> db.emp.find({_id:ObjectId('6b1b8d57c0e3308d4542a7cc')},{name:0,age:0,salary:0,_id:1})
+[
+  {
+    _id: ObjectId('6b1b8d57c0e3308d4542a7cc'),
+    id: 5,
+    addr: { city: 'pune', state: 'MH' },
+    Hobbies: [ 'dance', 'drawing', 'skating' ],
+    DOJ: ISODate('2025-12-15T00:00:00.000Z')
+  }
+]
+company1>
