@@ -154,3 +154,7 @@ company1> db.emp.updateMany({name:{$in:['bheem','chutki','jaggu']}},{$push:{Hobb
 // only used for integer
 company1> db.emp.find({$expr:{$gt:[{$size:"$Hobbies"},3]}}) 
 // use to find array size of Hobbies greater than 3.
+
+//-----------------date----------------------------
+company1> db.emp.updateMany({},{$set:{DOJ:new Date()}}) // current date
+company1> db.emp.updateOne({name:'bheem'},{$set:{DOJ:new Date('2025-11-20')}})
