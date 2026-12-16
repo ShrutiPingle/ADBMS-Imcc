@@ -189,3 +189,10 @@ company1> db.emp.find({_id:ObjectId('6b1b8d57c0e3308d4542a7cc')},{name:0,age:0,s
   }
 ]
 company1>
+
+//---------------------delete record from collection-----------
+company1> db.emp.deleteMany({age:25})
+
+//-------------- find name/strings---------
+company1> db.emp.find({name:{$regex:/^b/}})        //starts with 'b'
+company1> db.emp.find({name:{$regex:/i$/}})        //ends with 'i'
