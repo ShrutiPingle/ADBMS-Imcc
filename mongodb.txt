@@ -158,3 +158,6 @@ company1> db.emp.find({$expr:{$gt:[{$size:"$Hobbies"},3]}})
 //-----------------date----------------------------
 company1> db.emp.updateMany({},{$set:{DOJ:new Date()}}) // current date
 company1> db.emp.updateOne({name:'bheem'},{$set:{DOJ:new Date('2025-11-20')}})
+
+company1> db.emp.find({DOJ:{$lt:new Date('2026-01-01')}})    
+ //to find joings before 1st jan 2026
