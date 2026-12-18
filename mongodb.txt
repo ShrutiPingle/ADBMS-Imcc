@@ -240,6 +240,6 @@ college1> db.staff.find({dep_id:deps.dep_id}).count()
 college1>
 
 college1> const clean_dep=db.dep.findOne({dep_name:'Cleaning'})
-college1> db.staff.find({dep_id:deps.dep_id}).count()
+college1> db.staff.find({dep_id:clean_dep.dep_id}).count()
 2
 college1>
