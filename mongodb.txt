@@ -196,3 +196,5 @@ company1> db.emp.deleteMany({age:25})
 //-------------- find name/strings---------
 company1> db.emp.find({name:{$regex:/^b/}})        //starts with 'b'
 company1> db.emp.find({name:{$regex:/i$/}})        //ends with 'i'
+
+company1> db.emp.find({name:{$regex:'^i', $options:'i'}})  // case insenstive
