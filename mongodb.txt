@@ -208,3 +208,5 @@ company1> db.emp.find({name:{$regex:/i/, $options:'i'}})
 //----------------only find-----------
 company1> db.emp.find({_id: ObjectId('6b1b8af1c0e3308d4542a7c9'),},{name:1,salary:1,_id:0})
 // only display name and salry
+
+company1> db.emp.find({},{name:1,salary:1,_id:0}) // for all records
