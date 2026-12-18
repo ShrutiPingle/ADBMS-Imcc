@@ -201,3 +201,6 @@ company1> db.emp.find({name:{$regex:'^i', $options:'i'}})
 //  start letter case insenstive
 company1> db.emp.find({name:{$regex:'M$', $options:'i'}})
 //  end letter case insenstive
+
+company1> db.emp.find({name:{$regex:/i/, $options:'i'}})  
+// find names which has the letter in it, this case sensitive of feild name
