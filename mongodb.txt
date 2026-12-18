@@ -210,3 +210,9 @@ company1> db.emp.find({_id: ObjectId('6b1b8af1c0e3308d4542a7c9'),},{name:1,salar
 // only display name and salry
 
 company1> db.emp.find({},{name:1,salary:1,_id:0}) // for all records
+
+company1> db.emp.updateMany({id:{$in:[1,2]}},{$set:{salary:null}}) 
+//selecive many records
+
+//------------$ unset-------------------
+removes the filed entirely
